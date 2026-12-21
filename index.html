@@ -29,10 +29,31 @@ html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--navy);color:var(--ink);line-height:1.65}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1.05rem}.brand span{color:var(--gold)}
-nav a{margin-left:20px;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--gold2)}
+header{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px;flex-wrap:nowrap}
+.brand{font-weight:800;font-size:1.05rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand span{color:var(--gold)}
+nav.main-nav a{margin-left:20px;color:var(--muted);font-size:.95rem}nav.main-nav a:hover{color:var(--gold2)}
+.hamburger{flex:0 0 auto;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:rgba(212,175,55,.08);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.hamburger span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--gold2);transition:transform .25s,opacity .25s}
+.hamburger:hover{background:rgba(212,175,55,.18)}
+.hamburger:focus-visible,.drawer-close:focus-visible,.drawer a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.menu-open .hamburger span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+body.menu-open .hamburger span:nth-child(2){opacity:0}
+body.menu-open .hamburger span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.overlay{position:fixed;inset:0;background:rgba(4,10,20,.62);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+body.menu-open .overlay{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(320px,86vw);background:linear-gradient(170deg,var(--navy2),var(--navy));border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .32s ease;z-index:70;display:flex;flex-direction:column;padding:22px 24px 28px;overflow-y:auto}
+body.menu-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.drawer-brand{font-weight:800;font-size:1.05rem;line-height:1.35}.drawer-brand span{color:var(--gold)}
+.drawer-close{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(212,175,55,.08);color:var(--gold2);font-size:1.35rem;line-height:1;cursor:pointer}
+.drawer-close:hover{background:rgba(212,175,55,.18)}
+.drawer nav{display:flex;flex-direction:column;margin-top:14px}
+.drawer nav a{padding:15px 6px;font-size:1.08rem;font-weight:600;color:var(--ink);border-bottom:1px solid rgba(212,175,55,.14)}
+.drawer nav a:hover{color:var(--gold2)}
+.drawer-actions{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:12px}
+.drawer-actions .btn{text-align:center}
+body.menu-open{overflow:hidden}
 .hero{padding:72px 0 56px;background:radial-gradient(900px 420px at 80% -10%,rgba(212,175,55,.18),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2))}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
 .eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;font-weight:700}
@@ -77,18 +98,40 @@ figure.project p{color:var(--muted);font-size:.92rem}
 .contact-box p{color:var(--muted);max-width:560px;margin:10px auto 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
 footer a{color:var(--gold2)}
-@media(max-width:760px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:26px}.hero{padding:34px 0 40px}nav a{margin-left:12px}.brand{font-size:.95rem}h1{font-size:1.85rem}.lead{font-size:1rem}.cta{margin-top:20px}.hero-photo img{width:min(210px,58vw);max-height:260px;border-radius:18px}.hero-photo figcaption{margin-top:8px;font-size:.85rem}}
+@media(max-width:760px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:26px}.hero{padding:34px 0 40px}nav.main-nav{display:none}.brand{font-size:.95rem}h1{font-size:1.85rem}.lead{font-size:1rem}.cta{margin-top:20px}.hero-photo img{width:min(210px,58vw);max-height:260px;border-radius:18px}.hero-photo figcaption{margin-top:8px;font-size:.85rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">Ahmed Yousafzai <span>— Custom Website Developer</span></a>
-    <nav aria-label="Main">
+    <nav class="main-nav" aria-label="Main">
       <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
+    <button class="hamburger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <p class="drawer-brand">Ahmed Yousafzai<br><span>Custom Website Developer</span></p>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">&times;</button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="drawer-actions">
+    <a class="btn btn-wa" href="https://wa.me/923188714898?text=Assalamualaikum%20Ahmed%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp Me</a>
+    <a class="btn btn-gold" href="mailto:ahmedyousafzai39@gmail.com">Email Me</a>
+  </div>
+</aside>
 
 <main id="top">
 <section class="hero">
@@ -195,5 +238,39 @@ footer a{color:var(--gold2)}
     <p style="margin-top:8px"><a href="https://www.fiverr.com/ahmedyousafzai3/develop-a-custom-website-with-html-css-and-javascript" target="_blank" rel="noopener">Fiverr</a> &middot; <a href="https://www.linkedin.com/in/ahmed-yousafzai-3539a5450/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://github.com/ahmedyousafzai3/portfolio" target="_blank" rel="noopener">GitHub Portfolio</a> &middot; <a href="mailto:ahmedyousafzai39@gmail.com">Email</a></p>
   </div>
 </footer>
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn');
+  var drawer=document.getElementById('drawer');
+  var overlay=document.getElementById('overlay');
+  var closeBtn=document.getElementById('drawerClose');
+  function openMenu(){
+    document.body.classList.add('menu-open');
+    btn.setAttribute('aria-expanded','true');
+    btn.setAttribute('aria-label','Close menu');
+    drawer.setAttribute('aria-hidden','false');
+    overlay.hidden=false;
+    closeBtn.focus();
+  }
+  function closeMenu(){
+    document.body.classList.remove('menu-open');
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','Open menu');
+    drawer.setAttribute('aria-hidden','true');
+    overlay.hidden=true;
+  }
+  btn.addEventListener('click',function(){
+    if(document.body.classList.contains('menu-open')){closeMenu();}else{openMenu();}
+  });
+  closeBtn.addEventListener('click',function(){closeMenu();btn.focus();});
+  overlay.addEventListener('click',closeMenu);
+  drawer.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',closeMenu);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('menu-open')){closeMenu();btn.focus();}
+  });
+})();
+</script>
 </body>
 </html>
